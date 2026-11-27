@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 using System.Collections;
 using TMPro;
+=======
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,15 +13,24 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference bombAction;
+<<<<<<< HEAD
     [SerializeField] private InputActionReference detonateAction; // NEW: create an action
 
     // EXISTING REFERENCES
+=======
+
+    // COMPONENT REFERENCES
+    private Rigidbody2D rb;
+
+    // GROUND CHECKING
+>>>>>>> parent of a845ab2 (lab 3 finished)
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private TMP_Text bombCounterText;
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private Transform bombSpawnPoint;
 
+<<<<<<< HEAD
     // VISUALS
     [SerializeField] private SpriteRenderer characterSprite;
     [SerializeField] private bool spriteFacesRight = true;
@@ -51,9 +64,42 @@ public class PlayerController : MonoBehaviour
     private Collider2D[] playerColliders;
     private Vector2 standingColliderSize;
     private Vector2 standingColliderOffset;
+=======
+
+    // BOMB REFERENCES
+
+    [SerializeField] private GameObject bombPrefab;
+    [SerializeField] private Transform bombSpawnPoint;
+
+
+    // BOMB INVENTORY
+
+    [Range(1, 10)]
+    [SerializeField] private int maxBombs = 3;
+
+    private int currentBombs;
+
+
+    // PLAYER INPUT
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
     private float moveInput;
     private bool jumpRequested;
     private bool grounded;
+<<<<<<< HEAD
+=======
+    private bool isDead;
+
+
+    // MOVEMENT SETTINGS
+
+    [Range(1f, 12f)]
+    [SerializeField] private float moveSpeed = 6f;
+
+    [Range(1f, 100f)]
+    [SerializeField] private float acceleration = 40f;
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
     private float currentSpeed;
 
     public int FacingDirection { get; private set; } = 1;
@@ -62,6 +108,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+<<<<<<< HEAD
         playerColliders = GetComponentsInChildren<Collider2D>();
         Collider2D mainCollider = GetComponent<Collider2D>();
         if (mainCollider != null)
@@ -71,11 +118,22 @@ public class PlayerController : MonoBehaviour
         }
         else standingColliderSize = new Vector2(0.6f, 0.9f);
         currentBombs = maxBombs;
+=======
+
+        currentBombs = maxBombs;
+
+        if (GameManager.Instance != null)
+        {
+            currentBombs = GameManager.Instance.GetBombCount();
+        }
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
         UpdateBombUI();
     }
 
     private void OnEnable()
     {
+<<<<<<< HEAD
         if (moveAction != null) moveAction.action.Enable();
         if (jumpAction != null)
         {
@@ -92,10 +150,20 @@ public class PlayerController : MonoBehaviour
             detonateAction.action.Enable();
             detonateAction.action.performed += OnDetonate;
         }
+=======
+        moveAction.action.Enable();
+
+        jumpAction.action.Enable();
+        jumpAction.action.performed += OnJump;
+
+        bombAction.action.Enable();
+        bombAction.action.performed += OnBomb;
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void OnDisable()
     {
+<<<<<<< HEAD
         if (jumpAction != null)
         {
             jumpAction.action.performed -= OnJump;
@@ -112,10 +180,20 @@ public class PlayerController : MonoBehaviour
             detonateAction.action.Disable();
         }
         if (moveAction != null) moveAction.action.Disable();
+=======
+        moveAction.action.Disable();
+
+        jumpAction.action.performed -= OnJump;
+        jumpAction.action.Disable();
+
+        bombAction.action.performed -= OnBomb;
+        bombAction.action.Disable();
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void Update()
     {
+<<<<<<< HEAD
         if (stunned) return;
 
         moveInput = moveAction != null ? moveAction.action.ReadValue<Vector2>().x : 0f;
@@ -124,11 +202,21 @@ public class PlayerController : MonoBehaviour
 
         if (characterSprite != null)
             characterSprite.flipX = spriteFacesRight ? FacingDirection < 0 : FacingDirection > 0;
+=======
+        if (isDead) return;
+
+        moveInput = moveAction.action.ReadValue<Vector2>().x;
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void FixedUpdate()
     {
+<<<<<<< HEAD
         if (stunned) return;
+=======
+        if (isDead) return;
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
         CheckGround();
         HandleAcceleration();
         HandleMovement();
@@ -155,7 +243,13 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext context)
     {
+<<<<<<< HEAD
         if (!stunned) jumpRequested = true;
+=======
+        if (isDead) return;
+
+        jumpRequested = true;
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void HandleJump()
@@ -167,11 +261,18 @@ public class PlayerController : MonoBehaviour
 
     private void OnBomb(InputAction.CallbackContext context)
     {
+<<<<<<< HEAD
         if (!stunned) ThrowBomb();
+=======
+        if (isDead) return;
+
+        PlaceBomb();
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
-    private void ThrowBomb()
+    private void PlaceBomb()
     {
+<<<<<<< HEAD
         // One active bomb at a time; inventory remains on this controller.
         if (currentBombs <= 0 || activeBomb != null || bombPrefab == null || bombSpawnPoint == null)
             return;
@@ -179,6 +280,37 @@ public class PlayerController : MonoBehaviour
         GameObject instance = Instantiate(bombPrefab, bombSpawnPoint.position, Quaternion.identity);
         Bomb bomb = instance.GetComponent<Bomb>();
         if (bomb == null)
+=======
+        Debug.Log("Bombs Requested");
+
+        if (currentBombs <= 0)
+        {
+            Debug.LogWarning("Out of Bombs! Please Collect More!");
+            return;
+        }
+
+        Instantiate(
+            bombPrefab,
+            bombSpawnPoint.position,
+            Quaternion.identity
+        );
+
+        currentBombs--;
+
+        SaveBombInventory();
+        UpdateBombUI();
+
+        Debug.Log("Bombs remaining: " + currentBombs);
+    }
+
+
+    // BOMB INVENTORY
+
+    public void RefillBombs()
+    {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.BombsUnlocked())
+>>>>>>> parent of a845ab2 (lab 3 finished)
         {
             Debug.LogError("Bomb prefab needs the Bomb component.");
             Destroy(instance);
@@ -201,6 +333,7 @@ public class PlayerController : MonoBehaviour
             activeBomb.Detonate();
     }
 
+<<<<<<< HEAD
     private void OnBombExploded(Bomb bomb)
     {
         if (activeBomb == bomb)
@@ -298,6 +431,94 @@ public class PlayerController : MonoBehaviour
         recoveryRoutine = null;
     }
 
+=======
+
+    // PLAYER SPAWNING
+
+    public void SpawnAt(Vector3 groundPosition)
+    {
+        // Calculate the distance between the player's origin and feet.
+        Vector3 feetOffset = transform.position - groundCheck.position;
+
+        // Position the player so their feet match the spawn position.
+        transform.position = groundPosition + feetOffset;
+
+        // Remove any movement carried over from the previous position.
+        rb.linearVelocity = Vector2.zero;
+    }
+
+
+    // PLAYER TRIGGERS
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        int objectLayer = other.gameObject.layer;
+
+        int deathZoneLayer = LayerMask.NameToLayer("DeathZone");
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        int checkpointLayer = LayerMask.NameToLayer("Checkpoint");
+
+        Debug.Log("Player entered trigger: " + other.name +
+                  " | Layer: " + LayerMask.LayerToName(objectLayer));
+
+        // DEATH ZONES AND ENEMIES
+
+        if (objectLayer == deathZoneLayer || objectLayer == enemyLayer)
+        {
+            Debug.Log("Deadly trigger detected!");
+            Die();
+            return;
+        }
+
+        // CHECKPOINTS
+
+        if (objectLayer == checkpointLayer)
+        {
+            Debug.Log("Checkpoint layer detected: " + other.name);
+
+            Checkpoint checkpoint = other.GetComponentInParent<Checkpoint>();
+
+            if (checkpoint != null)
+            {
+                Debug.Log("Checkpoint parent found: " + checkpoint.name);
+                checkpoint.ActivateCheckpoint(other);
+            }
+            else
+            {
+                Debug.LogWarning("Checkpoint trigger has no Checkpoint parent!");
+            }
+        }
+    }
+
+
+    // PLAYER DEATH
+
+    public void Die()
+    {
+        if (isDead) return;
+
+        isDead = true;
+
+        Debug.Log("Shortstuff has died!");
+
+        // Tell the GameManager to begin the respawn process.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayerDied();
+        }
+        else
+        {
+            Debug.LogError("No GameManager found!");
+        }
+
+        // Remove the player immediately.
+        Destroy(gameObject);
+    }
+
+
+    // GIZMOS AND DEBUGS
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
     private void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;

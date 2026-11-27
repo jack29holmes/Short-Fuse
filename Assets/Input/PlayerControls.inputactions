@@ -32,6 +32,7 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+<<<<<<< HEAD
                 },
                 {
                     "name": "Detonate",
@@ -41,6 +42,8 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+=======
+>>>>>>> parent of a845ab2 (lab 3 finished)
                 }
             ],
             "bindings": [
@@ -135,7 +138,7 @@
                 {
                     "name": "",
                     "id": "af79fae5-38e2-4495-b186-3d14dd5d652a",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -153,6 +156,7 @@
                     "action": "Bomb",
                     "isComposite": false,
                     "isPartOfComposite": false
+<<<<<<< HEAD
                 },
                 {
                     "name": "",
@@ -175,6 +179,8 @@
                     "action": "Detonate",
                     "isComposite": false,
                     "isPartOfComposite": false
+=======
+>>>>>>> parent of a845ab2 (lab 3 finished)
                 }
             ]
         }

@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 3240693239832805252}
   - component: {fileID: 8102629191625057779}
   - component: {fileID: 2238474241824204367}
+<<<<<<< HEAD
+=======
+  - component: {fileID: 7226320396595201882}
+>>>>>>> parent of a845ab2 (lab 3 finished)
   - component: {fileID: 333908120349561696}
   - component: {fileID: 799789396972657880}
   - component: {fileID: 8638743589653039704}
@@ -80,8 +84,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: f3b24038af3533b428e9b46b47a460db, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Color: {r: 0.9056604, g: 0.29334268, b: 0.29334268, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -105,9 +109,15 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
+<<<<<<< HEAD
   m_AngularDamping: 0.5
   m_GravityScale: 1
   m_Material: {fileID: 6200000, guid: 8daafd7680590e94a99f47f818b22094, type: 2}
+=======
+  m_AngularDamping: 0.05
+  m_GravityScale: 3
+  m_Material: {fileID: 0}
+>>>>>>> parent of a845ab2 (lab 3 finished)
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -116,8 +126,49 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
+<<<<<<< HEAD
   m_CollisionDetection: 1
   m_Constraints: 0
+=======
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!58 &7226320396595201882
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468673705168326587}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
+>>>>>>> parent of a845ab2 (lab 3 finished)
 --- !u!114 &333908120349561696
 MonoBehaviour:
   m_ObjectHideFlags: 0

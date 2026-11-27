@@ -118,6 +118,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+<<<<<<< HEAD
                 },
                 {
                     ""name"": ""Detonate"",
@@ -127,6 +128,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+=======
+>>>>>>> parent of a845ab2 (lab 3 finished)
                 }
             ],
             ""bindings"": [
@@ -221,7 +224,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""af79fae5-38e2-4495-b186-3d14dd5d652a"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""path"": ""<Keyboard>/e"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -239,6 +242,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Bomb"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+<<<<<<< HEAD
                 },
                 {
                     ""name"": """",
@@ -261,6 +265,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Detonate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+=======
+>>>>>>> parent of a845ab2 (lab 3 finished)
                 }
             ]
         }
@@ -272,7 +278,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_Bomb = m_Player.FindAction("Bomb", throwIfNotFound: true);
-        m_Player_Detonate = m_Player.FindAction("Detonate", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -356,7 +361,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_Bomb;
-    private readonly InputAction m_Player_Detonate;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -380,10 +384,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Bomb".
         /// </summary>
         public InputAction @Bomb => m_Wrapper.m_Player_Bomb;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Detonate".
-        /// </summary>
-        public InputAction @Detonate => m_Wrapper.m_Player_Detonate;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -419,9 +419,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Bomb.started += instance.OnBomb;
             @Bomb.performed += instance.OnBomb;
             @Bomb.canceled += instance.OnBomb;
-            @Detonate.started += instance.OnDetonate;
-            @Detonate.performed += instance.OnDetonate;
-            @Detonate.canceled += instance.OnDetonate;
         }
 
         /// <summary>
@@ -442,9 +439,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Bomb.started -= instance.OnBomb;
             @Bomb.performed -= instance.OnBomb;
             @Bomb.canceled -= instance.OnBomb;
-            @Detonate.started -= instance.OnDetonate;
-            @Detonate.performed -= instance.OnDetonate;
-            @Detonate.canceled -= instance.OnDetonate;
         }
 
         /// <summary>
@@ -506,12 +500,5 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBomb(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Detonate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDetonate(InputAction.CallbackContext context);
     }
 }

@@ -1,20 +1,29 @@
+<<<<<<< HEAD
 using System;
 using System.Collections;
 using System.Collections.Generic;
+=======
+>>>>>>> parent of a845ab2 (lab 3 finished)
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class Bomb : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
     private AudioSource audioSource;
-    private Rigidbody2D rb;
 
     [Range(0.5f, 10f)] [SerializeField] private float fuseTime = 4f;
     [Range(0.5f, 10f)] [SerializeField] private float explosionRadius = 3f;
     [Range(1f, 30f)] [SerializeField] private float explosionForce = 12f;
     [SerializeField] private AudioClip fuseBeep;
     [SerializeField] private AudioClip explosionSound;
+<<<<<<< HEAD
+=======
+
+    // BOMB FLASH SETTINGS
+
+>>>>>>> parent of a845ab2 (lab 3 finished)
     [SerializeField] private Color flashColor = Color.white;
     [Range(0.05f, 1f)] [SerializeField] private float slowFlashInterval = 0.4f;
     [Range(0.05f, 1f)] [SerializeField] private float fastFlashInterval = 0.15f;
@@ -29,11 +38,17 @@ public class Bomb : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
+<<<<<<< HEAD
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
+=======
+
+        originalColor = spriteRenderer.color;
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void Start()
     {
+<<<<<<< HEAD
         StartCoroutine(FlashFuse());
         Invoke(nameof(Detonate), fuseTime);
     }
@@ -53,6 +68,11 @@ public class Bomb : MonoBehaviour
         StopAllCoroutines();
         Exploded?.Invoke(this);
         Explode();
+=======
+        StartCoroutine(FlashFuse());// Start flashing on a loop
+
+        Invoke(nameof(Explode), fuseTime); // Explode after (fuseTime) seconds
+>>>>>>> parent of a845ab2 (lab 3 finished)
     }
 
     private void Explode()
@@ -70,6 +90,7 @@ public class Bomb : MonoBehaviour
             if (destructible != null && processedDestructibles.Add(destructible))
                 destructible.DestroyObject();
 
+<<<<<<< HEAD
             PlayerController player = hit.GetComponentInParent<PlayerController>();
             if (player != null)
             {
@@ -92,6 +113,32 @@ public class Bomb : MonoBehaviour
             Vector2 forceDirection = target.worldCenterOfMass - (Vector2)transform.position;
             if (forceDirection.sqrMagnitude < 0.0001f) forceDirection = Vector2.up;
             target.AddForce(forceDirection.normalized * explosionForce, ForceMode2D.Impulse);
+=======
+            // Find the rigid body to target
+            Rigidbody2D targetRB = hit.attachedRigidbody;
+
+            // Skip if there is no rb on the hit
+            if (targetRB == null)
+            {
+                continue;
+            }
+
+            // if the rigid body is not "dynamic" then continue
+            if (targetRB.bodyType != RigidbodyType2D.Dynamic)
+            {
+                continue;
+            }
+
+            // therefore all thats left is rbs that are dynamic (like the player etc)
+
+            // calculate the explosion direction
+            Vector2 direction = (targetRB.worldCenterOfMass - (Vector2)transform.position).normalized;
+
+            // calculate the actual force based on direction and distance
+            targetRB.AddForce(direction * explosionForce, ForceMode2D.Impulse);
+
+            Debug.Log("Explosion hit: " + hit.name);
+>>>>>>> parent of a845ab2 (lab 3 finished)
         }
 
         if (explosionSound != null)
